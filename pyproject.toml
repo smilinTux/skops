@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skops"
+version = "0.1.0"
+description = "skops — sovereign ITIL ops (connective tissue + soul-driven manager agents)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Fiducia Communitatis PMA"}
+authors = [{name = "Lumina / Chef (David)", email = "chefboyrdave2.1@gmail.com"}]
+keywords = ["itil", "ops", "skcapstone", "sovereign", "ai"]
+dependencies = [
+    "click>=8.1",
+    "rich>=13",
+    "pydantic>=2",
+    "psycopg2-binary>=2.9",
+    "croniter>=2.0",
+    "watchdog>=4.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-mock>=3.12", "black", "mypy"]
+
+[project.scripts]
+skops = "skops.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

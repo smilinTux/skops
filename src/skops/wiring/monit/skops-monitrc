@@ -1,0 +1,61 @@
+## skops monit configs — core SK daemons
+## Include in ~/.monitrc or /etc/monit/conf.d/skops
+##
+## Usage:
+##   cat skops-monitrc >> ~/.monitrc && monit reload
+##
+## sk-alert integration: all alerts fire sk-alert via the skops heal command.
+
+# ── skwhisper ──────────────────────────────────────────────────────────────
+check process skwhisper-lumina
+  with pidfile /run/user/1000/skwhisper-lumina.pid
+  start program = "/bin/systemctl --user start skwhisper@lumina.service"
+  stop  program = "/bin/systemctl --user stop  skwhisper@lumina.service"
+  if failed
+    then exec "/bin/bash -c 'skops heal --service skwhisper --symptom \"skwhisper lumina down\"'"
+  group skops
+
+# ── skcapstone MCP ─────────────────────────────────────────────────────────
+check process skcapstone-mcp
+  with pidfile /run/user/1000/skcapstone-mcp.pid
+  start program = "/bin/systemctl --user start skcapstone-mcp.service"
+  stop  program = "/bin/systemctl --user stop  skcapstone-mcp.service"
+  if failed
+    then exec "/bin/bash -c 'skops heal --service skcapstone --symptom \"skcapstone-mcp down\"'"
+  group skops
+
+# ── Hermes ─────────────────────────────────────────────────────────────────
+check process hermes
+  with pidfile /run/user/1000/hermes.pid
+  start program = "/bin/systemctl --user start hermes.service"
+  stop  program = "/bin/systemctl --user stop  hermes.service"
+  if failed
+    then exec "/bin/bash -c 'skops heal --service hermes --symptom \"hermes down\"'"
+  group skops
+
+# ── skchat ─────────────────────────────────────────────────────────────────
+check process skchat
+  with pidfile /run/user/1000/skchat.pid
+  start program = "/bin/systemctl --user start skchat.service"
+  stop  program = "/bin/systemctl --user stop  skchat.service"
+  if failed
+    then exec "/bin/bash -c 'skops heal --service skchat --symptom \"skchat daemon down\"'"
+  group skops
+
+# ── skmem-pg (Docker) ──────────────────────────────────────────────────────
+check process skmem-pg
+  matching "skmem-pg"
+  start program = "/bin/bash -c 'docker start skmem-pg'"
+  stop  program = "/bin/bash -c 'docker stop  skmem-pg'"
+  if failed host localhost port 5432 protocol pgsql
+    then exec "/bin/bash -c 'skops heal --service skmem-pg --symptom \"skmem-pg postgres down\"'"
+  group skops
+
+# ── skops flow daemon ──────────────────────────────────────────────────────
+check process skops-flow
+  with pidfile /run/user/1000/skops-flow.pid
+  start program = "/bin/bash -c 'skops flow --daemon --pidfile /run/user/1000/skops-flow.pid &'"
+  stop  program = "/bin/bash -c 'kill $(cat /run/user/1000/skops-flow.pid)'"
+  if failed
+    then exec "/bin/bash -c 'sk-alert -l warn \"skops-flow daemon down\"'"
+  group skops

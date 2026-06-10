@@ -1,0 +1,36 @@
+# sk-alert-failure@.service — systemd OnFailure hook
+#
+# Usage: Add to any unit that should auto-alert + create ITIL incident on failure:
+#
+#   [Unit]
+#   OnFailure=sk-alert-failure@%n.service
+#
+# Install:
+#   cp sk-alert-failure@.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#
+# The %I instance name = the failing unit name (passed as argument).
+
+[Unit]
+Description=sk-alert + ITIL incident on failure of %I
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+
+# Load Hermes env (bot token, etc.)
+EnvironmentFile=-%h/.hermes/.env
+EnvironmentFile=-%h/.skenv/skops.env
+
+# 1. Send sk-alert
+ExecStart=/bin/bash -c '\
+  source %h/.skenv/bin/sk-alert 2>/dev/null || true; \
+  sk_alert -l crit "systemd unit FAILED: %I" 2>/dev/null || \
+  %h/.skenv/bin/sk-alert -l crit "systemd unit FAILED: %I" 2>/dev/null || true'
+
+# 2. Create ITIL incident via skops heal
+ExecStart=%h/.skenv/bin/skops heal --service "%I" --symptom "systemd unit failed: %I" --no-l0
+
+# Failure of this notification service should not cascade
+FailureAction=none
