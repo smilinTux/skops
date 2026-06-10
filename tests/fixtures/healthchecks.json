@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "nightly-backup",
+      "slug": "nightly-backup",
+      "tags": "backup prod",
+      "status": "up",
+      "last_ping": "2026-06-10T09:00:00+00:00",
+      "next_ping": "2026-06-11T09:00:00+00:00",
+      "grace": 3600,
+      "unique_key": "a1b2c3d4backup"
+    },
+    {
+      "name": "skwhisper-curate",
+      "slug": "skwhisper-curate",
+      "tags": "agent lumina",
+      "status": "down",
+      "last_ping": "2026-06-10T08:00:00+00:00",
+      "next_ping": "2026-06-10T08:35:00+00:00",
+      "grace": 300,
+      "unique_key": "deadbeefcurate"
+    },
+    {
+      "name": "heartbeat-pulse",
+      "slug": "heartbeat-pulse",
+      "tags": "agent",
+      "status": "grace",
+      "last_ping": "2026-06-10T09:55:00+00:00",
+      "next_ping": "2026-06-10T10:00:00+00:00",
+      "grace": 600,
+      "unique_key": "cafebabepulse"
+    },
+    {
+      "name": "new-check-never-pinged",
+      "slug": "new-check-never-pinged",
+      "tags": "",
+      "status": "new",
+      "last_ping": null,
+      "next_ping": null,
+      "grace": 3600,
+      "unique_key": "0000newcheck"
+    }
+  ]
+}

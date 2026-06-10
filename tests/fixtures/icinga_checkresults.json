@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "host_name": "noroc2027",
+      "service_name": "disk /",
+      "check_command": "check_disk",
+      "exit_status": 0,
+      "plugin_output": "DISK OK - free space: / 120000 MB (45% inode=80%)",
+      "execution_end": 1749549660.0,
+      "max_check_attempts": 3,
+      "state_type": 1
+    },
+    {
+      "host_name": "skstack01",
+      "service_name": "load",
+      "check_command": "check_load",
+      "exit_status": 1,
+      "plugin_output": "LOAD WARNING - load average: 4.50, 3.20, 2.10",
+      "execution_end": 1749549660.0,
+      "max_check_attempts": 3,
+      "state_type": 1
+    },
+    {
+      "host_name": "noroc2027",
+      "service_name": "skmem-pg",
+      "check_command": "check_pgsql",
+      "exit_status": 2,
+      "plugin_output": "CRITICAL - database skmemory: connection refused",
+      "execution_end": 1749549660.0,
+      "max_check_attempts": 3,
+      "state_type": 1
+    },
+    {
+      "host_name": "laptop-41",
+      "service_name": "dolphin-ollama",
+      "check_command": "check_http",
+      "exit_status": 3,
+      "plugin_output": "UNKNOWN - unable to resolve host",
+      "execution_end": 1749549660.0,
+      "max_check_attempts": 3,
+      "state_type": 1
+    }
+  ]
+}

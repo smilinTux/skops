@@ -1,0 +1,66 @@
+[
+  {
+    "name": "skchat-api",
+    "group": "core",
+    "key": "core_skchat-api",
+    "type": "HTTP",
+    "results": [
+      {
+        "status": 200,
+        "hostname": "skchat.skworld.io",
+        "duration": 142000000,
+        "success": true,
+        "timestamp": "2026-06-10T10:00:00Z",
+        "conditions": [
+          {"condition": "[STATUS] == 200", "success": true}
+        ]
+      },
+      {
+        "status": 502,
+        "hostname": "skchat.skworld.io",
+        "duration": 30000000000,
+        "success": false,
+        "timestamp": "2026-06-10T10:01:00Z",
+        "errors": ["HTTP status code 502"],
+        "conditions": [
+          {"condition": "[STATUS] == 200", "success": false}
+        ]
+      }
+    ]
+  },
+  {
+    "name": "skmem-pg",
+    "group": "core",
+    "key": "core_skmem-pg",
+    "type": "TCP",
+    "results": [
+      {
+        "success": true,
+        "hostname": "192.168.0.158:5432",
+        "duration": 3000000,
+        "timestamp": "2026-06-10T10:01:00Z",
+        "conditions": [
+          {"condition": "[CONNECTED] == true", "success": true}
+        ]
+      }
+    ]
+  },
+  {
+    "name": "noroc2027-ssh",
+    "group": "infra",
+    "key": "infra_noroc2027-ssh",
+    "type": "SSH",
+    "results": [
+      {
+        "success": false,
+        "hostname": "192.168.0.158:22",
+        "duration": 5000000000,
+        "timestamp": "2026-06-10T10:01:00Z",
+        "errors": ["dial tcp 192.168.0.158:22: connect: connection refused"],
+        "conditions": [
+          {"condition": "[CONNECTED] == true", "success": false}
+        ]
+      }
+    ]
+  }
+]

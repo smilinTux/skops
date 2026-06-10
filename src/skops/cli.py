@@ -151,6 +151,55 @@ def cmdb_audit_cmd() -> None:
 
 
 # ---------------------------------------------------------------------------
+# skops monitor — L1 monitoring ingest (Gatus / Healthchecks / Icinga)
+# ---------------------------------------------------------------------------
+
+@cli.command("monitor")
+@click.argument("source", type=click.Choice(["gatus", "healthchecks", "icinga"]))
+@click.option("--payload", "payload_file", default="-",
+              help="Path to a JSON payload file ('-' for stdin).")
+@click.option("--agent", default=SKOPS_AGENT, show_default=True)
+@click.option("--dry-run", is_flag=True, default=False,
+              help="Parse + report events but do NOT create incidents.")
+def monitor_cmd(source: str, payload_file: str, agent: str, dry_run: bool) -> None:
+    """Ingest a monitoring payload — CRIT events become ITIL incidents.
+
+    Reads a JSON payload (file or stdin) from the named monitoring source,
+    normalizes it via the matching adapter, and (unless --dry-run) creates
+    deduped incidents for CRIT/down checks.
+    """
+    from .monitoring import get_adapter
+    from .monitoring.ingest import ingest_events
+
+    if payload_file == "-":
+        raw = sys.stdin.read()
+    else:
+        raw = Path(payload_file).read_text()
+    payload = json.loads(raw)
+
+    adapter = get_adapter(source)
+    events = adapter.parse(payload)
+
+    if dry_run:
+        _print_json({
+            "source": source,
+            "parsed": len(events),
+            "events": [
+                {"check": e.check, "ci": e.ci, "severity": e.severity.value,
+                 "actionable": e.is_actionable, "message": e.message}
+                for e in events
+            ],
+        })
+        return
+
+    summary = ingest_events(events, agent=agent)
+    summary["parsed"] = len(events)
+    _print_json(summary)
+    if summary.get("error") or summary.get("errors"):
+        sys.exit(1)
+
+
+# ---------------------------------------------------------------------------
 # skops status
 # ---------------------------------------------------------------------------
 
