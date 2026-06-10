@@ -200,6 +200,98 @@ def monitor_cmd(source: str, payload_file: str, agent: str, dry_run: bool) -> No
 
 
 # ---------------------------------------------------------------------------
+# skops itsm — external ITSM ingest (iTop / Freshservice / ServiceNow)
+# ---------------------------------------------------------------------------
+
+@cli.command("itsm")
+@click.argument("vendor", type=click.Choice(["itop", "freshservice", "servicenow"]))
+@click.option("--payload", "payload_file", default="-",
+              help="Path to a JSON payload file ('-' for stdin).")
+@click.option("--agent", default=SKOPS_AGENT, show_default=True)
+@click.option("--dry-run", is_flag=True, default=False,
+              help="Parse + report tickets but do NOT create incidents.")
+def itsm_cmd(vendor: str, payload_file: str, agent: str, dry_run: bool) -> None:
+    """Ingest an external ITSM payload — open incidents become ITIL incidents.
+
+    Reads a JSON payload (file or stdin) from the named ITSM vendor, normalizes
+    it via the matching adapter, and (unless --dry-run) creates deduped internal
+    incidents for OPEN external incidents.
+    """
+    from .itsm import get_adapter
+    from .itsm.ingest import ingest_tickets
+
+    raw = sys.stdin.read() if payload_file == "-" else Path(payload_file).read_text()
+    payload = json.loads(raw)
+
+    adapter = get_adapter(vendor)
+    tickets = adapter.parse_tickets(payload)
+
+    if dry_run:
+        _print_json({
+            "vendor": vendor,
+            "parsed": len(tickets),
+            "tickets": [
+                {"ref": t.ref, "kind": t.kind.value, "ci": t.ci,
+                 "state": t.state.value, "priority": t.priority,
+                 "actionable": t.is_actionable, "title": t.title}
+                for t in tickets
+            ],
+        })
+        return
+
+    summary = ingest_tickets(tickets, agent=agent)
+    summary["parsed"] = len(tickets)
+    _print_json(summary)
+    if summary.get("error") or summary.get("errors"):
+        sys.exit(1)
+
+
+# ---------------------------------------------------------------------------
+# skops cmdb-ingest — external CMDB ingest (NetBox / iTop) → AGE graph
+# ---------------------------------------------------------------------------
+
+@cli.command("cmdb-ingest")
+@click.argument("vendor", type=click.Choice(["netbox", "itop"]))
+@click.option("--payload", "payload_file", default="-",
+              help="Path to a JSON payload file ('-' for stdin).")
+@click.option("--dry-run", is_flag=True, default=False,
+              help="Parse + report CIs but do NOT merge into the AGE graph.")
+def cmdb_ingest_cmd(vendor: str, payload_file: str, dry_run: bool) -> None:
+    """Ingest an external CMDB payload — config items merge into the AGE graph.
+
+    Reads a JSON payload (file or stdin) from the named CMDB source (NetBox
+    devices / iTop CIs), normalizes it via the matching adapter, and (unless
+    --dry-run) merges deduped ConfigItems into the internal skmem-pg AGE graph.
+    """
+    from .itsm import get_cmdb_adapter
+    from .itsm.ingest import ingest_config_items
+
+    raw = sys.stdin.read() if payload_file == "-" else Path(payload_file).read_text()
+    payload = json.loads(raw)
+
+    adapter = get_cmdb_adapter(vendor)
+    cis = adapter.parse_cis(payload)
+
+    if dry_run:
+        _print_json({
+            "vendor": vendor,
+            "parsed": len(cis),
+            "cis": [
+                {"name": c.name, "type": c.ci_type, "status": c.status,
+                 "ip": c.ip, "role": c.role}
+                for c in cis
+            ],
+        })
+        return
+
+    summary = ingest_config_items(cis)
+    summary["parsed"] = len(cis)
+    _print_json(summary)
+    if summary.get("error") or summary.get("errors"):
+        sys.exit(1)
+
+
+# ---------------------------------------------------------------------------
 # skops status
 # ---------------------------------------------------------------------------
 

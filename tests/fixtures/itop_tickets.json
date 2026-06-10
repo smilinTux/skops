@@ -1,0 +1,70 @@
+{
+  "objects": {
+    "UserRequest::42": {
+      "code": 0,
+      "message": "",
+      "class": "UserRequest",
+      "key": "42",
+      "fields": {
+        "ref": "R-000042",
+        "title": "skchat-api returning 502",
+        "description": "Gateway down since 08:00",
+        "status": "assigned",
+        "priority": "1",
+        "impact": "1",
+        "urgency": "1",
+        "functionalci_id_friendlyname": "skchat-api",
+        "finalclass": "UserRequest"
+      }
+    },
+    "UserRequest::43": {
+      "code": 0,
+      "message": "",
+      "class": "UserRequest",
+      "key": "43",
+      "fields": {
+        "ref": "R-000043",
+        "title": "Disk usage warning on noroc2027",
+        "description": "85% used",
+        "status": "new",
+        "priority": "3",
+        "impact": "3",
+        "urgency": "3",
+        "functionalci_id_friendlyname": "noroc2027",
+        "finalclass": "UserRequest"
+      }
+    },
+    "Change::7": {
+      "code": 0,
+      "message": "",
+      "class": "Change",
+      "key": "7",
+      "fields": {
+        "ref": "C-000007",
+        "title": "Upgrade skmem-pg to pg17",
+        "description": "Planned maintenance",
+        "status": "approved",
+        "priority": "2",
+        "functionalci_id_friendlyname": "skmem-pg",
+        "finalclass": "NormalChange"
+      }
+    },
+    "Problem::3": {
+      "code": 0,
+      "message": "",
+      "class": "Problem",
+      "key": "3",
+      "fields": {
+        "ref": "P-000003",
+        "title": "Recurring skchat-api outages",
+        "description": "Root cause under investigation",
+        "status": "assigned",
+        "priority": "1",
+        "functionalci_id_friendlyname": "skchat-api",
+        "finalclass": "Problem"
+      }
+    }
+  },
+  "code": 0,
+  "message": "Found: 4"
+}

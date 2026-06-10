@@ -1,0 +1,31 @@
+{
+  "objects": {
+    "Server::10": {
+      "code": 0,
+      "class": "Server",
+      "key": "10",
+      "fields": {
+        "name": "noroc2027",
+        "friendlyname": "noroc2027",
+        "status": "production",
+        "managementip": "192.168.0.158",
+        "brand_name": "smilinTux",
+        "finalclass": "Server"
+      }
+    },
+    "FunctionalCI::55": {
+      "code": 0,
+      "class": "FunctionalCI",
+      "key": "55",
+      "fields": {
+        "name": "skchat-api",
+        "friendlyname": "skchat-api",
+        "status": "production",
+        "type": "webservice",
+        "finalclass": "WebApplication"
+      }
+    }
+  },
+  "code": 0,
+  "message": "Found: 2"
+}

@@ -1,0 +1,37 @@
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "name": "noroc2027",
+      "device_type": {"model": "Custom-Tower", "manufacturer": {"name": "smilinTux"}},
+      "device_role": {"name": "primary"},
+      "site": {"name": "home-lab"},
+      "status": {"value": "active", "label": "Active"},
+      "primary_ip": {"address": "192.168.0.158/24"},
+      "serial": "NRC-2027"
+    },
+    {
+      "id": 2,
+      "name": "skstack01",
+      "device_type": {"model": "ML-Node", "manufacturer": {"name": "smilinTux"}},
+      "device_role": {"name": "comfyui-ml"},
+      "site": {"name": "home-lab"},
+      "status": {"value": "active", "label": "Active"},
+      "primary_ip": {"address": "192.168.0.100/24"},
+      "serial": "SK-100"
+    },
+    {
+      "id": 3,
+      "name": "old-decommissioned",
+      "device_type": {"model": "Legacy", "manufacturer": {"name": "n/a"}},
+      "device_role": {"name": "retired"},
+      "site": {"name": "home-lab"},
+      "status": {"value": "offline", "label": "Offline"},
+      "primary_ip": null,
+      "serial": ""
+    }
+  ]
+}
