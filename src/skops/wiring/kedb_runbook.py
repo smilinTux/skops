@@ -35,7 +35,7 @@ import json
 import logging
 import re
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
@@ -243,13 +243,6 @@ def index_runbooks(
             for rb in runbooks:
                 try:
                     vec = _embed(rb.full_text)
-                    metadata = json.dumps({
-                        "ci": rb.ci,
-                        "severity": rb.severity,
-                        "symptoms": rb.symptoms,
-                        "tags": rb.tags,
-                        "schema_version": rb.schema_version,
-                    })
                     if vec:
                         cur.execute(
                             """

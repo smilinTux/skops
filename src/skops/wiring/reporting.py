@@ -57,8 +57,8 @@ def _get_service_health() -> dict:
 def _compute_mttr(itil_status: dict) -> Optional[float]:
     """Rough MTTR estimate from resolved incidents (hours)."""
     try:
-        incidents = itil_status.get("incidents", {}).get("open_list", [])
-        return None  # Full MTTR needs timestamps on resolved records; stub for P1
+        # Full MTTR needs timestamps on resolved records; stub for P1
+        return None
     except Exception:
         return None
 

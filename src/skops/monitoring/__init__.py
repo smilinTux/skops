@@ -16,10 +16,10 @@ from __future__ import annotations
 
 from typing import Optional
 
-from .port import MonitoringAdapter, MonitoringEvent, Severity
 from .gatus import GatusAdapter
 from .healthchecks import HealthchecksAdapter
 from .icinga import IcingaAdapter
+from .port import MonitoringAdapter, MonitoringEvent, Severity
 
 __all__ = [
     "MonitoringAdapter",
