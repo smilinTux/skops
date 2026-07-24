@@ -86,6 +86,7 @@ iTop, ECAB, SLAs) without changing the model — see [docs/LEVELS.md](docs/LEVEL
 | Doc | For whom |
 |---|---|
 | **[ITIL-101](docs/ITIL-101.md)** | Anyone — what ITIL is, in plain words, with real examples |
+| **[skguide-for-ops](docs/SKGUIDE-FOR-OPS.md)** | Non-engineers running the fleet: hands-on onboarding with the exact `skcapstone itil` commands |
 | **[Architecture](docs/ARCHITECTURE.md)** | The automatic ITIL loop + self-heal loop + ports/adapters (mermaids) |
 | **[Managers](docs/MANAGERS.md)** | The soul-driven manager agents — full matrix + governance schedules |
 | **[Levels](docs/LEVELS.md)** | L0→L3 leveling + adapter support matrix |
