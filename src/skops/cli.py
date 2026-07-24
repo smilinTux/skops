@@ -20,12 +20,12 @@ import sys
 from pathlib import Path
 
 import click
-from rich.console import Console
-from rich.table import Table
-from rich.panel import Panel
 from rich import box
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
 
-from .config import ITIL_DIR, PG_DSN, RUNBOOKS_DIR, SK_HOME, SKOPS_AGENT
+from .config import RUNBOOKS_DIR, SK_HOME, SKOPS_AGENT
 
 console = Console()
 
@@ -61,7 +61,7 @@ def flow_cmd(daemon: bool, interval: int, agent: str, pidfile: str) -> None:
     Without --daemon: runs one tick and exits.
     With --daemon: runs continuously at --interval seconds.
     """
-    from .itil_flow import run_tick, run_daemon, FlowState
+    from .itil_flow import run_daemon, run_tick
 
     if pidfile:
         Path(pidfile).write_text(str(__import__("os").getpid()))

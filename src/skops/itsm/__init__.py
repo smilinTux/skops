@@ -25,6 +25,9 @@ from __future__ import annotations
 
 from typing import Optional
 
+from .freshservice import FreshserviceAdapter
+from .itop import ITopAdapter, ITopCMDBAdapter
+from .netbox import NetBoxAdapter
 from .port import (
     CMDBAdapter,
     ConfigItem,
@@ -36,10 +39,7 @@ from .port import (
     TicketState,
     Transport,
 )
-from .itop import ITopAdapter, ITopCMDBAdapter
-from .freshservice import FreshserviceAdapter
 from .servicenow import ServiceNowAdapter
-from .netbox import NetBoxAdapter
 
 __all__ = [
     # ports

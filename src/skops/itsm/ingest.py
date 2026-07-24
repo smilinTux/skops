@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 from ..config import SKOPS_AGENT, SKOPS_STATE_DIR
+
 # Reuse the exact ITILManager accessor itil_flow already uses — no reimplementation.
 from ..itil_flow import _get_itil_manager
 from .port import ConfigItem, ITSMTicket

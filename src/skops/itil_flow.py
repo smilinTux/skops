@@ -17,7 +17,6 @@ from __future__ import annotations
 import json
 import logging
 import re
-import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -26,7 +25,6 @@ from pathlib import Path
 from typing import Optional
 
 from .config import (
-    ITIL_DIR,
     RECURRING_THRESHOLD,
     SK_HOME,
     SKOPS_AGENT,
@@ -171,7 +169,6 @@ def _transition_recurring_to_problem(mgr, state: FlowState, agent: str) -> list[
             continue
 
         # Create the problem
-        affected = list({svc for i in group for svc in i.affected_services})
         inc_ids = [i.id for i in group]
         try:
             prb = mgr.create_problem(
