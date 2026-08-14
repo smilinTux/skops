@@ -1,0 +1,23 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 51,
+  "EndLine": 51,
+  "StartColumn": 7,
+  "EndColumn": 33,
+  "Match": "key\": \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "tests/fixtures/gatus_results.json",
+  "SymlinkFile": "",
+  "Commit": "8c0591f1b46d52ee661eb2e4a392a0264be506bf",
+  "Link": "https://github.com/smilinTux/skops/blob/8c0591f1b46d52ee661eb2e4a392a0264be506bf/tests/fixtures/gatus_results.json#L51",
+  "Entropy": 3.7216117,
+  "Author": "Lumina",
+  "Email": "lumina@douno.it",
+  "Date": "2026-06-10T08:14:55Z",
+  "Message": "skops P2: L1 monitoring ingest adapters (Gatus + Healthchecks + Icinga/Nagios)\n\nAdd the L1 monitoring port + three ingest adapters that turn external\nmonitoring signals into ITIL incidents (itsm-port, ports/adapters).\n\nmonitoring/port.py\n  - MonitoringEvent (normalized source-agnostic shape) + Severity enum\n  - MonitoringAdapter ABC (the port); graceful-degrade parse() contract\n  - is_actionable (CRIT only), stable dedup_key, to_incident_kwargs()\n\nAdapters (each implements the port, parse fixtures — no live servers):\n  - gatus.py        HTTP/TCP/SSH endpoint results; latest result decides\n                    severity (success=OK, failure=CRIT)\n  - healthchecks.py dead-man's-switch; up=OK / grace=WARN / down=CRIT /\n                    new|paused=UNKNOWN (never auto-incident)\n  - icinga.py       Nagios plugin exit codes 0/1/2/3 -\u003e OK/WARN/CRIT/UNKNOWN\n\nmonitoring/ingest.py\n  - CRIT events -\u003e mgr.create_incident via itil_flow._get_itil_manager\n    (reuses existing ITIL machinery, ~80% reuse, no reimplementation)\n  - IngestState JSON dedup ledger (mirrors itil_flow.FlowState) so repeated\n    down-signals collapse to one incident; failed creates are NOT marked\n    deduped (retry-safe)\n\ncli.py: `skops monitor \u003csource\u003e --payload \u003cfile|-\u003e [--dry-run]`\n\nTests: tests/test_monitoring.py (32 new) — happy/edge/failure per adapter +\nport + ingest dedup/persistence, all driven by tests/fixtures/*.json.\nFull suite: 96 passed (64 existing + 32 new).\n\nCo-Authored-By: Claude Opus 4.7 \u003cnoreply@anthropic.com\u003e",
+  "Tags": [],
+  "Fingerprint": "8c0591f1b46d52ee661eb2e4a392a0264be506bf:tests/fixtures/gatus_results.json:generic-api-key:51"
+ }
+]
