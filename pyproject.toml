@@ -8,7 +8,6 @@ version = "0.1.0"
 description = "skops — sovereign ITIL ops (connective tissue + soul-driven manager agents)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "Fiducia Communitatis PMA"}
 authors = [{name = "Lumina / Chef (David)", email = "chefboyrdave2.1@gmail.com"}]
 keywords = ["itil", "ops", "skcapstone", "sovereign", "ai"]
 dependencies = [
